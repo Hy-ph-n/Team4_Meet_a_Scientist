@@ -3,205 +3,413 @@
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Meet a Scientist Search & Directory</title>
+    <title>Meet a Scientist — Science Social Network</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="styles.css">
   </head>
   <body>
-    <main>
-      <header>
-        <div class="header-top">
-          <div>
-            <p class="eyebrow">Team 4 Capstone prototype</p>
-            <h1>Meet a Scientist</h1>
-            <p class="tagline">Discover scientific expertise by research interest, field, institution, and location.</p>
-          </div>
+    <!-- Top Social Navigation Bar -->
+    <nav class="topbar" aria-label="Primary navigation">
+      <div class="topbar-inner">
+        <a href="#" class="brand" id="brand-reset">
+          <span class="brand-mark" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="2.5"></circle>
+              <ellipse cx="12" cy="12" rx="10" ry="4.5" transform="rotate(30 12 12)"></ellipse>
+              <ellipse cx="12" cy="12" rx="10" ry="4.5" transform="rotate(-30 12 12)"></ellipse>
+              <ellipse cx="12" cy="12" rx="10" ry="4.5" transform="rotate(90 12 12)"></ellipse>
+            </svg>
+          </span>
+          <span class="brand-text">
+            <span class="brand-name">Meet a Scientist</span>
+            <span class="brand-sub">Research Community</span>
+          </span>
+        </a>
 
-          <!-- Role Switcher Widget -->
+        <!-- Topbar Quick Search Mirror (Desktop) -->
+        <div class="topbar-search-wrap">
+          <svg class="topbar-search-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="11" cy="11" r="8"></circle>
+            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+          </svg>
+          <input id="topbar-query" type="search" placeholder="Search scientists, #topics, or universities..." aria-label="Quick search scientists">
+        </div>
+
+        <!-- Role Switcher Widget -->
+        <div class="topbar-right">
           <div class="role-switcher-card" role="region" aria-label="Role selector">
-            <span class="role-heading">Current Role</span>
             <div class="role-pills" role="radiogroup" aria-label="Select simulation role">
               <button type="button" class="role-pill active" data-role="visitor" role="radio" aria-checked="true">Visitor</button>
               <button type="button" class="role-pill" data-role="scientist" role="radio" aria-checked="false">Scientist</button>
               <button type="button" class="role-pill" data-role="admin" role="radio" aria-checked="false">Admin</button>
             </div>
           </div>
+          <button id="add-profile-btn" type="button" class="action-btn" style="display: none;">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <line x1="12" y1="5" x2="12" y2="19"></line>
+              <line x1="5" y1="12" x2="19" y2="12"></line>
+            </svg>
+            <span id="add-profile-btn-label">Post Profile</span>
+          </button>
         </div>
-
-        <!-- Role Action & Status Bar -->
-        <div id="role-banner" class="role-banner" aria-live="polite">
-          <div class="banner-text">
-            <span id="role-status-badge" class="badge">Visitor View</span>
-            <span id="role-status-description">Browsing published scientist directory.</span>
-          </div>
-          <div id="role-actions" class="banner-actions">
-            <button id="add-profile-btn" type="button" class="action-btn" style="display: none;">+ Add Scientist Profile</button>
-          </div>
-        </div>
-      </header>
-
-      <!-- Search & Filters Form -->
-      <form id="search-form" role="search" aria-label="Search scientists">
-        <label>
-          Search
-          <input id="query" type="search" placeholder="Name, interest, or university...">
-        </label>
-        <label>
-          Research field
-          <select id="research-field">
-            <option value="">All fields</option>
-          </select>
-        </label>
-        <label>
-          Location
-          <input id="location" type="search" placeholder="e.g. Denton, Austin, Texas">
-        </label>
-        <label>
-          Sort by
-          <select id="sort-by">
-            <option value="name-asc">Name (A–Z)</option>
-            <option value="name-desc">Name (Z–A)</option>
-            <option value="institution-asc">Institution (A–Z)</option>
-            <option value="field-asc">Field (A–Z)</option>
-          </select>
-        </label>
-        <div class="actions">
-          <button type="submit">Search</button>
-          <button id="clear" type="button" class="secondary">Clear</button>
-        </div>
-      </form>
-
-      <!-- Quick Filter Chips -->
-      <div class="chips-container" aria-label="Quick topic filters">
-        <span class="chips-label">Popular Fields:</span>
-        <div id="quick-chips" class="quick-chips"></div>
       </div>
+    </nav>
 
-      <!-- Result Count & Toast Banner -->
-      <div class="status-row">
-        <p id="result-count" aria-live="polite"></p>
-        <div id="toast" class="toast" role="status" aria-live="polite" style="display: none;"></div>
-      </div>
+    <!-- 3-Column Social Shell -->
+    <div class="app-shell">
+      <!-- Left Navigation & Active Role Card -->
+      <aside class="sidebar-left" aria-label="Community navigation">
+        <div class="widget-card profile-mini-card">
+          <div class="mini-cover"></div>
+          <div class="mini-card-body">
+            <div id="role-avatar" class="mini-avatar">VS</div>
+            <span id="role-status-badge" class="badge badge-visitor">Visitor View</span>
+            <p id="role-handle" class="mini-handle">@community.guest</p>
+            <p id="role-status-description" class="mini-bio">Browsing public directory (published profiles only).</p>
 
-      <section id="results" class="results" aria-label="Scientist profiles"></section>
-
-      <!-- Profile Detail Modal (FR-01) -->
-      <dialog id="profile-modal" aria-labelledby="modal-name">
-        <div class="modal-dialog-inner">
-          <div class="modal-header">
-            <div class="modal-header-info">
-              <div id="modal-avatar" class="avatar modal-avatar" aria-hidden="true"></div>
+            <dl class="mini-stats">
               <div>
+                <dd id="metric-profiles">0</dd>
+                <dt>Scientists</dt>
+              </div>
+              <div>
+                <dd id="metric-fields">0</dd>
+                <dt>Fields</dt>
+              </div>
+              <div>
+                <dd id="metric-following">0</dd>
+                <dt>Following</dt>
+              </div>
+            </dl>
+          </div>
+        </div>
+
+        <nav class="widget-card side-nav" aria-label="Feed filters">
+          <button type="button" class="side-nav-item active" data-feed-tab="all">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path>
+              <polyline points="9 22 9 12 15 12 15 22"></polyline>
+            </svg>
+            <span>For You Feed</span>
+          </button>
+          <button type="button" class="side-nav-item" data-feed-tab="following">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"></path>
+              <circle cx="9" cy="7" r="4"></circle>
+              <path d="M22 21v-2a4 4 0 0 0-3-3.87"></path>
+              <path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
+            </svg>
+            <span>Following</span>
+            <span id="nav-following-count" class="nav-pill-count">0</span>
+          </button>
+          <button type="button" class="side-nav-item" data-feed-tab="saved">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="m19 21-7-4-7 4V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v16z"></path>
+            </svg>
+            <span>Saved Profiles</span>
+            <span id="nav-saved-count" class="nav-pill-count">0</span>
+          </button>
+        </nav>
+      </aside>
+
+      <!-- Center Feed Column -->
+      <main class="feed-column">
+        <!-- Stories / Featured Scientists Strip -->
+        <section class="widget-card stories-card" aria-label="Featured researchers">
+          <div class="stories-header">
+            <span class="stories-title">Featured Researchers</span>
+            <span class="stories-sub">Click a researcher to view profile</span>
+          </div>
+          <div id="stories-strip" class="stories-strip"></div>
+        </section>
+
+        <!-- Post / Profile Composer Prompt (Scientist & Admin modes) -->
+        <div id="composer-card" class="widget-card composer-card" style="display: none;">
+          <div class="composer-avatar" aria-hidden="true">+</div>
+          <button type="button" id="composer-trigger" class="composer-trigger">
+            Share a scientist profile, research lab, or area of expertise...
+          </button>
+        </div>
+
+        <!-- Admin Moderation Tabs -->
+        <div id="role-banner" class="widget-card admin-bar" aria-live="polite" style="display: none;">
+          <div class="admin-bar-left">
+            <span class="badge badge-admin">Moderation Queue</span>
+            <span class="admin-bar-text">Review drafts and manage public visibility</span>
+          </div>
+          <div id="admin-status-filter" class="segmented-mini" role="group" aria-label="Filter by publication status">
+            <button type="button" class="mini-seg-btn active" data-status-filter="all">All</button>
+            <button type="button" class="mini-seg-btn" data-status-filter="published">Published</button>
+            <button type="button" class="mini-seg-btn" data-status-filter="draft">Drafts (<span id="draft-count-num">0</span>)</button>
+          </div>
+        </div>
+
+        <!-- Search & Filter Card -->
+        <section class="widget-card search-panel" aria-label="Search and filter controls">
+          <form id="search-form" role="search" aria-label="Search scientists">
+            <label class="field-group field-query">
+              <span class="label-text">Keyword or #Topic</span>
+              <div class="input-with-icon">
+                <svg class="input-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <circle cx="11" cy="11" r="8"></circle>
+                  <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+                </svg>
+                <input id="query" type="search" placeholder="Name, research interest, or university...">
+              </div>
+            </label>
+
+            <label class="field-group">
+              <span class="label-text">Discipline</span>
+              <select id="research-field">
+                <option value="">All fields</option>
+              </select>
+            </label>
+
+            <label class="field-group">
+              <span class="label-text">Location</span>
+              <div class="input-with-icon">
+                <svg class="input-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
+                  <circle cx="12" cy="10" r="3"></circle>
+                </svg>
+                <input id="location" type="search" placeholder="City or state...">
+              </div>
+            </label>
+
+            <label class="field-group">
+              <span class="label-text">Sort</span>
+              <select id="sort-by">
+                <option value="name-asc">Name (A–Z)</option>
+                <option value="name-desc">Name (Z–A)</option>
+                <option value="institution-asc">Institution (A–Z)</option>
+                <option value="field-asc">Field (A–Z)</option>
+              </select>
+            </label>
+
+            <div class="actions">
+              <button type="submit" class="btn-primary">Search</button>
+              <button id="clear" type="button" class="secondary">Reset</button>
+            </div>
+          </form>
+
+          <!-- Topic Chips -->
+          <div class="chips-container" aria-label="Quick topic filters">
+            <div id="quick-chips" class="quick-chips"></div>
+          </div>
+        </section>
+
+        <!-- Feed Status & View Switcher -->
+        <div class="status-row">
+          <div class="status-left">
+            <p id="result-count" aria-live="polite"></p>
+            <div id="active-filters" class="active-filters" aria-label="Active filters"></div>
+          </div>
+
+          <div class="view-toggle" role="group" aria-label="Feed layout">
+            <button type="button" class="view-btn active" data-view="feed" aria-pressed="true" title="Feed view">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect x="3" y="4" width="18" height="6" rx="2"></rect>
+                <rect x="3" y="14" width="18" height="6" rx="2"></rect>
+              </svg>
+              <span>Feed</span>
+            </button>
+            <button type="button" class="view-btn" data-view="grid" aria-pressed="false" title="Grid view">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect x="3" y="3" width="7" height="7" rx="1"></rect>
+                <rect x="14" y="3" width="7" height="7" rx="1"></rect>
+                <rect x="14" y="14" width="7" height="7" rx="1"></rect>
+                <rect x="3" y="14" width="7" height="7" rx="1"></rect>
+              </svg>
+              <span>Grid</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Feed Results -->
+        <section id="results" class="results feed-view" aria-label="Scientist profiles"></section>
+      </main>
+
+      <!-- Right Discovery Sidebar -->
+      <aside class="sidebar-right" aria-label="Trending and suggestions">
+        <div class="widget-card side-widget">
+          <h2 class="widget-title">Trending Fields</h2>
+          <div id="trending-topics" class="trending-list"></div>
+        </div>
+
+        <div class="widget-card side-widget">
+          <h2 class="widget-title">Researchers to Follow</h2>
+          <div id="suggested-scientists" class="suggested-list"></div>
+        </div>
+
+        <div class="side-footer-note">
+          <p><strong>Meet a Scientist</strong> · Team 4 Capstone</p>
+          <p>Institutions represented: <span id="metric-institutions">0</span></p>
+          <p id="api-status-note" class="api-status-note">Local preview mode</p>
+        </div>
+      </aside>
+    </div>
+
+    <!-- Profile Detail Modal (FR-01) -->
+    <dialog id="profile-modal" aria-labelledby="modal-name">
+      <div class="modal-dialog-inner">
+        <div id="modal-banner" class="modal-hero">
+          <div class="modal-header-info">
+            <div id="modal-avatar" class="avatar modal-avatar" aria-hidden="true"></div>
+            <div class="modal-identity">
+              <div class="modal-badges-row">
                 <span id="modal-field" class="field-badge"></span>
                 <span id="modal-status-badge" class="status-pill" style="display: none;"></span>
-                <h2 id="modal-name"></h2>
-                <p id="modal-affiliation" class="affiliation"></p>
               </div>
+              <div class="modal-name-row">
+                <h2 id="modal-name"></h2>
+                <span class="verified-badge" title="Verified Researcher" aria-label="Verified Researcher">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                    <path d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                  </svg>
+                </span>
+              </div>
+              <p id="modal-affiliation" class="affiliation"></p>
             </div>
-            <button id="modal-close" type="button" class="close-btn" aria-label="Close profile details">&times;</button>
           </div>
-
-          <div class="modal-body">
-            <section class="modal-section">
-              <h3>Biography</h3>
-              <p id="modal-bio"></p>
-            </section>
-
-            <section class="modal-section">
-              <h3>Research Interests</h3>
-              <div id="modal-interests" class="interests-container"></div>
-            </section>
-
-            <section class="modal-section">
-              <h3>Contact & Professional Links</h3>
-              <div id="modal-links" class="links-container"></div>
-            </section>
-          </div>
+          <button id="modal-close" type="button" class="close-btn" aria-label="Close profile details">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <line x1="18" y1="6" x2="6" y2="18"></line>
+              <line x1="6" y1="6" x2="18" y2="18"></line>
+            </svg>
+          </button>
         </div>
-      </dialog>
 
-      <!-- Profile Create / Edit Modal (FR-04) -->
-      <dialog id="editor-modal" aria-labelledby="editor-title">
-        <div class="modal-dialog-inner editor-inner">
-          <div class="modal-header">
+        <div class="modal-body">
+          <section class="modal-section">
+            <h3>About</h3>
+            <p id="modal-bio"></p>
+          </section>
+
+          <section class="modal-section">
+            <h3>Research Topics</h3>
+            <div id="modal-interests" class="interests-container"></div>
+          </section>
+
+          <section class="modal-section">
+            <h3>Connect &amp; Links</h3>
+            <div id="modal-links" class="links-container"></div>
+          </section>
+        </div>
+
+        <div id="modal-footer" class="modal-footer">
+          <button id="modal-follow-btn" type="button" class="secondary-btn">Follow</button>
+          <button id="modal-edit-btn" type="button" class="btn-primary" style="display: none;">Edit Profile</button>
+        </div>
+      </div>
+    </dialog>
+
+    <!-- Profile Create / Edit Modal (FR-04) -->
+    <dialog id="editor-modal" aria-labelledby="editor-title">
+      <div class="modal-dialog-inner editor-inner">
+        <div class="modal-header">
+          <div>
+            <p class="modal-eyebrow">Community Profile</p>
             <h2 id="editor-title">Add Scientist Profile</h2>
-            <button id="editor-close" type="button" class="close-btn" aria-label="Close editor">&times;</button>
           </div>
+          <button id="editor-close" type="button" class="close-btn" aria-label="Close editor">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <line x1="18" y1="6" x2="6" y2="18"></line>
+              <line x1="6" y1="6" x2="18" y2="18"></line>
+            </svg>
+          </button>
+        </div>
 
-          <form id="editor-form" class="editor-form" novalidate>
-            <input type="hidden" id="editor-profile-id">
+        <form id="editor-form" class="editor-form" novalidate>
+          <input type="hidden" id="editor-profile-id">
 
-            <div id="editor-errors" class="form-errors" style="display: none;" role="alert"></div>
+          <div id="editor-errors" class="form-errors" style="display: none;" role="alert"></div>
 
+          <fieldset class="form-fieldset">
+            <legend>Identity &amp; Discipline</legend>
             <div class="form-row">
               <label>
-                Full Name *
+                <span>Full Name <span class="req">*</span></span>
                 <input id="editor-name" type="text" placeholder="Dr. Jane Smith" required>
               </label>
               <label>
-                Research Field *
+                <span>Research Field <span class="req">*</span></span>
                 <input id="editor-field" type="text" placeholder="e.g. Computer Science" list="fields-datalist" required>
                 <datalist id="fields-datalist"></datalist>
               </label>
             </div>
+          </fieldset>
 
+          <fieldset class="form-fieldset">
+            <legend>Affiliation &amp; Location</legend>
             <div class="form-row">
               <label>
-                Institution / Affiliation *
+                <span>Institution / Affiliation <span class="req">*</span></span>
                 <input id="editor-institution" type="text" placeholder="University of North Texas" required>
               </label>
               <label>
-                City *
+                <span>City <span class="req">*</span></span>
                 <input id="editor-city" type="text" placeholder="Denton" required>
               </label>
               <label>
-                State / Region *
+                <span>State / Region <span class="req">*</span></span>
                 <input id="editor-region" type="text" placeholder="Texas" required>
               </label>
             </div>
+          </fieldset>
 
+          <fieldset class="form-fieldset">
+            <legend>Research Bio &amp; Topics</legend>
             <label>
-              Research Interests * (comma-separated)
+              <span>Research Interests <span class="req">*</span> <small class="field-hint">(comma-separated)</small></span>
               <input id="editor-interests" type="text" placeholder="Human-computer interaction, Accessible design" required>
             </label>
 
             <label>
-              Biography
-              <textarea id="editor-bio" rows="3" placeholder="Brief summary of research experience and focus..."></textarea>
+              <span>Biography</span>
+              <textarea id="editor-bio" rows="3" placeholder="Tell the community about your research focus and current projects..."></textarea>
             </label>
+          </fieldset>
 
+          <fieldset class="form-fieldset">
+            <legend>Links &amp; Contact</legend>
             <div class="form-row">
               <label>
-                Website URL
+                <span>Website URL</span>
                 <input id="editor-website" type="url" placeholder="https://example.edu/~profile">
               </label>
               <label>
-                Publications Link
+                <span>Publications Link</span>
                 <input id="editor-publications" type="url" placeholder="https://scholar.example.com/citations">
               </label>
               <label>
-                Contact Email
+                <span>Contact Email</span>
                 <input id="editor-email" type="email" placeholder="jane.smith@example.edu">
               </label>
             </div>
+          </fieldset>
 
-            <div id="editor-status-container" class="form-row" style="display: none;">
-              <label>
-                Publication Status (Admin)
-                <select id="editor-status">
-                  <option value="published">Published</option>
-                  <option value="draft">Draft</option>
-                </select>
-              </label>
-            </div>
+          <div id="editor-status-container" class="form-row admin-status-box" style="display: none;">
+            <label>
+              <span>Publication Status (Admin)</span>
+              <select id="editor-status">
+                <option value="published">Published — Visible in public feed</option>
+                <option value="draft">Draft — Hidden pending review</option>
+              </select>
+            </label>
+          </div>
 
-            <div class="editor-actions">
-              <button type="submit" id="editor-save-btn">Save Profile</button>
-              <button type="button" id="editor-cancel-btn" class="secondary">Cancel</button>
-            </div>
-          </form>
-        </div>
-      </dialog>
-    </main>
+          <div class="editor-actions">
+            <button type="button" id="editor-cancel-btn" class="secondary">Cancel</button>
+            <button type="submit" id="editor-save-btn">Save Profile</button>
+          </div>
+        </form>
+      </div>
+    </dialog>
+
+    <!-- Floating Toast Notification -->
+    <div id="toast" class="toast" role="status" aria-live="polite" style="display: none;"></div>
 
     <script src="../src/scientists.js"></script>
     <script src="../src/searchScientists.js"></script>
