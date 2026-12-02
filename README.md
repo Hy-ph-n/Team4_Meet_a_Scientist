@@ -1,6 +1,6 @@
 # Meet a Scientist
 
-Meet a Scientist is a Team 4 capstone project for helping visitors discover scientists by name, research interest, field, institution, or location.
+Meet a Scientist is a Team 4 capstone project for helping visitors discover scientists by name, research interest, field, institution, or location. It utilizes databse API for semi-permanent storage of user information and has a UI modified for usability and accessibility.
 
 ## Sprint 2 prototype
 
