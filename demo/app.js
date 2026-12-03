@@ -1101,6 +1101,21 @@ function renderProfiles(profiles) {
     resetBtn.addEventListener("click", resetAllFilters);
 
     message.append(iconWrap, title, subtitle, resetBtn);
+    const query = queryInput.value.trim();
+    if (query && currentFeedTab === "all") {
+      const links = document.createElement("p");
+      links.className = "empty-subtitle";
+      const google = document.createElement("a");
+      google.href = "https://www.google.com/search?" + new URLSearchParams({
+        q: query + " research scientists university profiles",
+      });
+      google.textContent = "Google";
+      const scholar = document.createElement("a");
+      scholar.href = "https://scholar.google.com/scholar?" + new URLSearchParams({ q: query });
+      scholar.textContent = "Google Scholar";
+      links.append("Find researchers elsewhere: ", google, " · ", scholar);
+      message.append(links);
+    }
     resultsElement.append(message);
     return;
   }

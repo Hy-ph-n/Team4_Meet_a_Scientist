@@ -4,7 +4,8 @@ const { DatabaseSync } = require("node:sqlite");
 const { scientists: seedScientists } = require("./scientists");
 const { searchScientists } = require("./searchScientists");
 
-const DEFAULT_DB_PATH = path.join(__dirname, "..", "data", "scientists.db");
+const DEFAULT_DB_PATH = process.env.SCIENTISTS_DB_PATH ||
+  path.join(__dirname, "..", "data", "scientists.db");
 const URL_PATTERN = /^https?:\/\/.+/i;
 const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
